@@ -1,0 +1,65 @@
+/* Per-page view counts, powered by GoatCounter.
+ *
+ * Set GC_HOST to your account name (the subdomain of your dashboard) and switch
+ * on "Allow adding visitor counts on your website" in the site settings there.
+ */
+
+(function () {
+  var GC_HOST = "gakkilov3.goatcounter.com";
+
+  // The site is bilingual and the Chinese build lives under /zh/, so strip that
+  // prefix to count both languages as one page. The /cat-companion/ part is
+  // kept: GoatCounter stores the whole pathname.
+  function norm(path) {
+    return path.replace(/^\/cat-companion\/zh(?=\/|$)/, "/cat-companion");
+  }
+
+  // 1. Report the pageview. The path override has to be in place before
+  //    count.js loads, otherwise it reads location.pathname itself.
+  window.goatcounter = { path: norm };
+
+  var script = document.createElement("script");
+  script.async = true;
+  script.src = "https://gc.zgo.at/count.js";
+  script.setAttribute("data-goatcounter", "https://" + GC_HOST + "/count");
+  document.head.appendChild(script);
+
+  // 2. Render the count below the article.
+  var ready = window.document$ || {
+    subscribe: function (fn) {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", fn);
+      } else {
+        fn();
+      }
+    },
+  };
+
+  ready.subscribe(function () {
+    var content = document.querySelector(".sl-markdown-content");
+    if (!content || document.querySelector(".cat-views")) return;
+
+    var path = norm(location.pathname);
+    var isZh = /^\/cat-companion\/zh(?=\/|$)/.test(location.pathname);
+
+    var box = document.createElement("p");
+    box.className = "cat-views";
+    content.insertAdjacentElement("afterend", box);
+
+    // The counter API answers 404 with {"count": "0"} for pages it has never
+    // seen, so the body is parsed whatever the status is.
+    fetch("https://" + GC_HOST + "/counter" + encodeURI(path) + ".json")
+      .then(function (res) {
+        return res.json();
+      })
+      .then(function (data) {
+        var n = parseInt(data.count, 10) || 0;
+        box.textContent = isZh
+          ? "本页已被浏览 " + n + " 次"
+          : "Viewed " + n + (n === 1 ? " time" : " times");
+      })
+      .catch(function () {
+        box.remove();
+      });
+  });
+})();

@@ -5,23 +5,25 @@ Bilingual (EN / 中文) companion site for the XJTLU modules **CAT105TC**, **CAT
 under a shader, the vocabulary of VR, the references that are faster to look up than to
 ask about.
 
-The site is built with [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) and
-[MkDocs Static i18n](https://ultrabug.github.io/mkdocs-static-i18n/).
+The site is built with [Astro](https://astro.build/) and
+[Starlight](https://starlight.astro.build/), and counts page views with
+[GoatCounter](https://www.goatcounter.com/).
 
 ## Local preview
 
 ```bash
-uv sync
-uv run mkdocs serve        # http://127.0.0.1:8000
+npm install
+npm run dev        # http://localhost:4321/cat-companion/
 ```
 
 ## Build
 
 ```bash
-uv run mkdocs build --strict
+npm run build && npm run check:links
 ```
 
-`--strict` fails on any broken link or unknown nav entry, which is what CI runs.
+`check:links` verifies every internal link in `dist/` resolves to a built page — that is
+what CI runs, so a broken relative link fails the deploy instead of reaching students.
 
 ## Deploy
 
@@ -33,16 +35,22 @@ Before the first deploy, set **Settings → Pages → Build and deployment → S
 
 ## Adding a page
 
-Every page is a pair of files, sharing the same stem:
+Every page is a pair of files with the same path, one per locale:
 
 ```
-docs/maths/vectors-and-dot-product.en.md
-docs/maths/vectors-and-dot-product.zh.md
+src/content/docs/maths/vectors-and-dot-product.md
+src/content/docs/zh/maths/vectors-and-dot-product.md
 ```
 
-Then add a line to `nav:` in `mkdocs.yml` — **without** the locale suffix
-(`vectors-and-dot-product.md`, not `.en.md`) — and, if the title is new, add it to
-`nav_translations` under `zh`.
+Each needs a `title` in its frontmatter, then one line in the `sidebar` array of
+`astro.config.mjs`:
+
+```js
+{ slug: 'maths/vectors-and-dot-product' },
+```
+
+Link between pages with relative paths to the source file (`../glossary/index.md`); the
+same link works in both languages.
 
 ## Conventions
 

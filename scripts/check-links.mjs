@@ -1,0 +1,92 @@
+// Verifies every internal href/src in the built site resolves to a file in dist.
+// Run after `npm run build`; also runs in CI.
+
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+
+const DIST = 'dist';
+const BASE = '/cat-companion';
+
+async function walk(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...(await walk(full)));
+    else if (entry.name.endsWith('.html')) files.push(full);
+  }
+  return files;
+}
+
+async function exists(path) {
+  try {
+    await stat(join(DIST, path));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function resolve(pathname) {
+  // dist holds the site root; the base path only exists in the deployed URL.
+  const clean = (pathname.slice(BASE.length) || '/').split('#')[0].split('?')[0];
+  if (!clean) return true; // same-page anchor
+  const candidates = [];
+  if (clean.endsWith('/')) {
+    candidates.push(clean + 'index.html');
+  } else if (/\.[a-z0-9]+$/i.test(clean)) {
+    candidates.push(clean);
+  } else {
+    candidates.push(clean + '/index.html', clean + '.html', clean);
+  }
+  for (const candidate of candidates) {
+    if (await exists(candidate.replace(/^\//, ''))) return true;
+  }
+  return false;
+}
+
+const files = await walk(DIST);
+const problems = [];
+const skipped = { external: 0, hash: 0 };
+
+for (const file of files) {
+  const html = await readFile(file, 'utf8');
+  const pageUrl = '/' + relative(DIST, file).split('\\').join('/');
+  const pageDir = BASE + pageUrl.replace(/[^/]*$/, '');
+  for (const match of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
+    const raw = match[1];
+    if (!raw || raw.startsWith('#') || raw.startsWith('data:') || raw.startsWith('mailto:')) {
+      skipped.hash += 1;
+      continue;
+    }
+    if (/^(https?:)?\/\//.test(raw)) {
+      skipped.external += 1;
+      continue;
+    }
+    const absolute = raw.startsWith('/')
+      ? raw
+      : new URL(raw, 'http://local' + pageDir).pathname;
+    if (!absolute.startsWith(BASE + '/') && absolute !== BASE) {
+      problems.push({ file: pageUrl, href: raw, reason: 'outside base path' });
+      continue;
+    }
+    if (!(await resolve(absolute))) {
+      problems.push({ file: pageUrl, href: raw, reason: 'missing target' });
+    }
+  }
+}
+
+console.log(
+  `checked ${files.length} pages, ${skipped.external} external and ${skipped.hash} anchor-only links skipped`
+);
+
+if (problems.length) {
+  const unique = [...new Map(problems.map((p) => [p.file + p.href, p])).values()];
+  console.error(`FAIL: ${unique.length} broken internal links`);
+  for (const p of unique.slice(0, 40)) {
+    console.error(`  ${p.file} -> ${p.href} (${p.reason})`);
+  }
+  process.exit(1);
+}
+
+console.log('OK: every internal link resolves to a built page or asset');
