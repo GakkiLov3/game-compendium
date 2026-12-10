@@ -53,10 +53,13 @@
         return res.json();
       })
       .then(function (data) {
-        var n = parseInt(data.count, 10) || 0;
+        // GoatCounter formats the number for the account ("1,234" or "1 234"),
+        // so the value is kept as printed and only the plural check parses it.
+        var shown = String(data.count);
+        var n = parseInt(shown.replace(/[^0-9]/g, ""), 10) || 0;
         box.textContent = isZh
-          ? "本页已被浏览 " + n + " 次"
-          : "Viewed " + n + (n === 1 ? " time" : " times");
+          ? "本页已被浏览 " + shown + " 次"
+          : "Viewed " + shown + (n === 1 ? " time" : " times");
       })
       .catch(function () {
         box.remove();

@@ -1,11 +1,14 @@
 // Verifies every internal href/src in the built site resolves to a file in dist.
 // Run after `npm run build`; also runs in CI.
+//
+// The site origin and base path come from the sitemap, so this file does not
+// duplicate astro.config.mjs: links written as absolute URLs to our own site are
+// checked like any other internal link.
 
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
 const DIST = 'dist';
-const BASE = '/cat-companion';
 
 async function walk(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
@@ -18,6 +21,16 @@ async function walk(dir) {
   return files;
 }
 
+async function siteFromSitemap() {
+  const maps = (await readdir(DIST)).filter((f) => /^sitemap-\d+\.xml$/.test(f)).sort();
+  if (!maps.length) throw new Error(`no sitemap-*.xml in ${DIST}; run npm run build first`);
+  const xml = await readFile(join(DIST, maps[0]), 'utf8');
+  const loc = xml.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  if (!loc) throw new Error(`no <loc> in ${maps[0]}`);
+  const url = new URL(loc);
+  return { origin: url.origin, base: url.pathname.replace(/\/$/, '') };
+}
+
 async function exists(path) {
   try {
     await stat(join(DIST, path));
@@ -27,9 +40,9 @@ async function exists(path) {
   }
 }
 
-async function resolve(pathname) {
+async function resolve(pathname, base) {
   // dist holds the site root; the base path only exists in the deployed URL.
-  const clean = (pathname.slice(BASE.length) || '/').split('#')[0].split('?')[0];
+  const clean = (pathname.slice(base.length) || '/').split('#')[0].split('?')[0];
   if (!clean) return true; // same-page anchor
   const candidates = [];
   if (clean.endsWith('/')) {
@@ -45,39 +58,58 @@ async function resolve(pathname) {
   return false;
 }
 
+const { origin, base } = await siteFromSitemap();
 const files = await walk(DIST);
 const problems = [];
-const skipped = { external: 0, hash: 0 };
+const skipped = { external: 0, hash: 0, page: 0 };
 
 for (const file of files) {
-  const html = await readFile(file, 'utf8');
   const pageUrl = '/' + relative(DIST, file).split('\\').join('/');
-  const pageDir = BASE + pageUrl.replace(/[^/]*$/, '');
+  // The 404 page is built once, for the path /404, so its language switcher
+  // points at /404/ and /zh/404/ — correct behaviour at runtime (they render the
+  // 404 page again in the other language) but not real pages in dist.
+  if (pageUrl === '/404.html') {
+    skipped.page += 1;
+    continue;
+  }
+  const html = await readFile(file, 'utf8');
+  const pageDir = base + pageUrl.replace(/[^/]*$/, '');
   for (const match of html.matchAll(/(?:href|src)="([^"]*)"/g)) {
     const raw = match[1];
     if (!raw || raw.startsWith('#') || raw.startsWith('data:') || raw.startsWith('mailto:')) {
       skipped.hash += 1;
       continue;
     }
-    if (/^(https?:)?\/\//.test(raw)) {
+
+    let absolute;
+    if (/^https?:\/\//i.test(raw)) {
+      const url = new URL(raw);
+      if (url.origin !== origin) {
+        skipped.external += 1;
+        continue;
+      }
+      absolute = url.pathname;
+    } else if (raw.startsWith('//')) {
       skipped.external += 1;
       continue;
+    } else {
+      absolute = raw.startsWith('/') ? raw : new URL(raw, 'http://local' + pageDir).pathname;
     }
-    const absolute = raw.startsWith('/')
-      ? raw
-      : new URL(raw, 'http://local' + pageDir).pathname;
-    if (!absolute.startsWith(BASE + '/') && absolute !== BASE) {
+
+    if (!absolute.startsWith(base + '/') && absolute !== base) {
       problems.push({ file: pageUrl, href: raw, reason: 'outside base path' });
       continue;
     }
-    if (!(await resolve(absolute))) {
+    if (!(await resolve(absolute, base))) {
       problems.push({ file: pageUrl, href: raw, reason: 'missing target' });
     }
   }
 }
 
 console.log(
-  `checked ${files.length} pages, ${skipped.external} external and ${skipped.hash} anchor-only links skipped`
+  `checked ${files.length} pages against ${origin}${base}, ` +
+    `${skipped.external} external and ${skipped.hash} anchor-only links skipped, ` +
+    `${skipped.page} page(s) excluded`
 );
 
 if (problems.length) {
