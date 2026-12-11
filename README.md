@@ -1,6 +1,6 @@
 # CAT Companion
 
-**Read it here: <https://sonettogu14.github.io/cat-companion/>**
+**Read it here: <https://gakkilov3.github.io/cat-companion/>**
 
 Extra material for the game development and XR modules at XJTLU — CAT105TC, CAT204TC and
 CAT207TC. It covers the parts a timetable cannot hold: the maths underneath a shader, the
@@ -25,23 +25,23 @@ turns up in your own work.
 
 | What you are doing right now | Page |
 | --- | --- |
-| Building the Shader Graph work (CAT105TC, semester 2, weeks 14–17) | [What happens in a shader](https://sonettogu14.github.io/cat-companion/shaders/what-happens-in-a-shader/) |
-| Making hit-flash, dissolve or a skill indicator (CAT204TC) | [What happens in a shader](https://sonettogu14.github.io/cat-companion/shaders/what-happens-in-a-shader/), then [Vectors and the dot product](https://sonettogu14.github.io/cat-companion/maths/vectors-and-dot-product/) |
-| Writing the narrative part of a design document | [Narrative](https://sonettogu14.github.io/cat-companion/narrative/) |
-| Met an English term and cannot place it | [Glossary](https://sonettogu14.github.io/cat-companion/glossary/) |
-| Setting up the Pico 4 Ultra before a CAT207TC lab | [XR](https://sonettogu14.github.io/cat-companion/xr/) |
-| Wondering whether any of this is assessed | [How to use this site](https://sonettogu14.github.io/cat-companion/start/scope/) |
+| Building the Shader Graph work (CAT105TC, semester 2, weeks 14–17) | [What happens in a shader](https://gakkilov3.github.io/cat-companion/shaders/what-happens-in-a-shader/) |
+| Making hit-flash, dissolve or a skill indicator (CAT204TC) | [What happens in a shader](https://gakkilov3.github.io/cat-companion/shaders/what-happens-in-a-shader/), then [Vectors and the dot product](https://gakkilov3.github.io/cat-companion/maths/vectors-and-dot-product/) |
+| Writing the narrative part of a design document | [Narrative](https://gakkilov3.github.io/cat-companion/narrative/) |
+| Met an English term and cannot place it | [Glossary](https://gakkilov3.github.io/cat-companion/glossary/) |
+| Setting up the Pico 4 Ultra before a CAT207TC lab | [XR](https://gakkilov3.github.io/cat-companion/xr/) |
+| Wondering whether any of this is assessed | [How to use this site](https://gakkilov3.github.io/cat-companion/start/scope/) |
 
 ### What is inside
 
 | Section | Written now | Also planned |
 | --- | --- | --- |
-| [Maths](https://sonettogu14.github.io/cat-companion/maths/) | Vectors and the dot product | Matrices and spaces, UVs, interpolation, probability |
-| [Shaders](https://sonettogu14.github.io/cat-companion/shaders/) | What happens in a shader | — |
-| [Narrative](https://sonettogu14.github.io/cat-companion/narrative/) | McGuffin, the Hero's Journey, high concept, worldbuilding (high fantasy, cyberpunk, Lovecraftian) | — |
-| [XR](https://sonettogu14.github.io/cat-companion/xr/) | Overview | Scale, quaternions, comfort, spatial audio, frame budget |
-| [Glossary](https://sonettogu14.github.io/cat-companion/glossary/) | Four tables: maths and space, rendering, XR, C# and Unity | — |
-| [Reference](https://sonettogu14.github.io/cat-companion/reference/) | — | C# cheat sheet, Unity shortcuts, Shader Graph nodes, Pico 4 build steps, error messages |
+| [Maths](https://gakkilov3.github.io/cat-companion/maths/) | Vectors and the dot product | Matrices and spaces, UVs, interpolation, probability |
+| [Shaders](https://gakkilov3.github.io/cat-companion/shaders/) | What happens in a shader | — |
+| [Narrative](https://gakkilov3.github.io/cat-companion/narrative/) | McGuffin, the Hero's Journey, high concept, worldbuilding (high fantasy, cyberpunk, Lovecraftian) | — |
+| [XR](https://gakkilov3.github.io/cat-companion/xr/) | Overview | Scale, quaternions, comfort, spatial audio, frame budget |
+| [Glossary](https://gakkilov3.github.io/cat-companion/glossary/) | Four tables: maths and space, rendering, XR, C# and Unity | — |
+| [Reference](https://gakkilov3.github.io/cat-companion/reference/) | — | C# cheat sheet, Unity shortcuts, Shader Graph nodes, Pico 4 build steps, error messages |
 
 Each section's own page lists what is written and what is still planned. Planned pages have
 no date — they get written when the gap shows up often enough to be worth writing down.
@@ -70,23 +70,23 @@ about you is collected beyond an anonymous page-view count.
 
 | 你手上正在做的事 | 看这一页 |
 | --- | --- |
-| 做 Shader Graph 的作业（CAT105TC 第二学期第 14–17 周） | [着色器里发生了什么](https://sonettogu14.github.io/cat-companion/zh/shaders/what-happens-in-a-shader/) |
-| 做受击闪白、溶解、技能指示器（CAT204TC） | [着色器里发生了什么](https://sonettogu14.github.io/cat-companion/zh/shaders/what-happens-in-a-shader/)，再[向量与点乘](https://sonettogu14.github.io/cat-companion/zh/maths/vectors-and-dot-product/) |
-| 写设计文档里的叙事部分 | [叙事手法](https://sonettogu14.github.io/cat-companion/zh/narrative/) |
-| 看到一个术语，对不上号 | [术语表](https://sonettogu14.github.io/cat-companion/zh/glossary/) |
-| CAT207TC 实验课前配 Pico 4 Ultra | [XR](https://sonettogu14.github.io/cat-companion/zh/xr/) |
-| 想知道这些内容算不算分 | [使用说明](https://sonettogu14.github.io/cat-companion/zh/start/scope/) |
+| 做 Shader Graph 的作业（CAT105TC 第二学期第 14–17 周） | [着色器里发生了什么](https://gakkilov3.github.io/cat-companion/zh/shaders/what-happens-in-a-shader/) |
+| 做受击闪白、溶解、技能指示器（CAT204TC） | [着色器里发生了什么](https://gakkilov3.github.io/cat-companion/zh/shaders/what-happens-in-a-shader/)，再[向量与点乘](https://gakkilov3.github.io/cat-companion/zh/maths/vectors-and-dot-product/) |
+| 写设计文档里的叙事部分 | [叙事手法](https://gakkilov3.github.io/cat-companion/zh/narrative/) |
+| 看到一个术语，对不上号 | [术语表](https://gakkilov3.github.io/cat-companion/zh/glossary/) |
+| CAT207TC 实验课前配 Pico 4 Ultra | [XR](https://gakkilov3.github.io/cat-companion/zh/xr/) |
+| 想知道这些内容算不算分 | [使用说明](https://gakkilov3.github.io/cat-companion/zh/start/scope/) |
 
 ### 里面有什么
 
 | 板块 | 现在已写 | 计划中 |
 | --- | --- | --- |
-| [数学基础](https://sonettogu14.github.io/cat-companion/zh/maths/) | 向量与点乘 | 矩阵与坐标空间、UV 与贴图、插值、概率与期望 |
-| [着色器](https://sonettogu14.github.io/cat-companion/zh/shaders/) | 着色器里发生了什么 | — |
-| [叙事手法](https://sonettogu14.github.io/cat-companion/zh/narrative/) | 麦高芬、英雄之路、高概念、世界观（高魔 / 赛博朋克 / 洛夫克拉夫特式） | — |
-| [XR](https://sonettogu14.github.io/cat-companion/zh/xr/) | 概览 | 尺度、四元数、舒适模式、空间音频、帧预算 |
-| [术语表](https://sonettogu14.github.io/cat-companion/zh/glossary/) | 四张表：数学与空间 / 渲染与着色器 / XR / C# 与 Unity | — |
-| [参考与配置](https://sonettogu14.github.io/cat-companion/zh/reference/) | — | C# 速查、Unity 快捷键、Shader Graph 节点、Pico 4 打包步骤、报错对照 |
+| [数学基础](https://gakkilov3.github.io/cat-companion/zh/maths/) | 向量与点乘 | 矩阵与坐标空间、UV 与贴图、插值、概率与期望 |
+| [着色器](https://gakkilov3.github.io/cat-companion/zh/shaders/) | 着色器里发生了什么 | — |
+| [叙事手法](https://gakkilov3.github.io/cat-companion/zh/narrative/) | 麦高芬、英雄之路、高概念、世界观（高魔 / 赛博朋克 / 洛夫克拉夫特式） | — |
+| [XR](https://gakkilov3.github.io/cat-companion/zh/xr/) | 概览 | 尺度、四元数、舒适模式、空间音频、帧预算 |
+| [术语表](https://gakkilov3.github.io/cat-companion/zh/glossary/) | 四张表：数学与空间 / 渲染与着色器 / XR / C# 与 Unity | — |
+| [参考与配置](https://gakkilov3.github.io/cat-companion/zh/reference/) | — | C# 速查、Unity 快捷键、Shader Graph 节点、Pico 4 打包步骤、报错对照 |
 
 每个板块自己的那一页会列出哪些写了、哪些还没写。「计划中」没有日期——哪个缺口重复出现到
 值得写下来，那一页才会出现。
