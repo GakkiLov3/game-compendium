@@ -5,60 +5,60 @@ sidebar:
   order: 15
 ---
 
-XR is not "a screen on your face". The usual assumptions stop working: there is no frame
-to compose inside, the viewer's head is the camera, and the body is part of the input.
-This section covers the numbers and the vocabulary that make the difference legible.
+XR is not a screen strapped to your face. Many assumptions from flat games stop working:
+there is no frame to compose inside, the viewer's head is the camera, and the body is part of
+the input. This section covers the three numbers and the few words that make those
+differences legible.
 
-## Three numbers that shape every XR decision
+## Three numbers behind every XR decision
 
 | Number | Rough value | What it decides |
 | --- | --- | --- |
-| **IPD** — interpupillary distance | 58–72 mm per person | Stereo separation; a wrong setting makes the world feel the wrong size and tires the eyes |
-| **Latency** — motion to photon | target under ~20 ms | Whether the world feels *solid* or *swimmy*. Nothing else in the project matters if this is bad |
-| **FOV** — field of view | ~100° per eye on a Pico 4 | How much you have to fill, and how much peripheral vision can be used for comfort |
+| **IPD** | 58–72 mm per person | Stereo separation. Set it wrong and the world is the wrong size, and the eyes get tired |
+| **Motion-to-photon latency** | target under 20 ms | Whether the world feels solid or floaty. If this is bad, everything else is wasted |
+| **FOV** | about 100° per eye on a Pico 4 | How much you have to fill, and how much comfort you can buy with peripheral vision |
 
-Scale is the consequence of the first number: the same virtual object at the same distance
-reads as bigger or smaller depending on the headset's stereo separation. This is why VR
-prototyping starts with a grey-box room at human scale, not with art.
+Scale is a consequence of IPD: the same virtual object at the same distance looks larger or
+smaller under different headsets. That is why a VR prototype starts as a human-scale
+greybox room, not as art.
 
 ## Comfort is a design constraint, not a setting
 
-The body objects when what it sees and what its inner ear feels disagree. Three patterns
-that follow:
+When what you see and what your inner ear feels disagree, the body protests. Three patterns
+follow:
 
-- **Smooth locomotion** moves the world past a stationary body — *vection*. Many people are
-  fine; some are not, and there is no way to tell from the outside.
-- **Snap turn** trades smoothness for comfort: rotate in discrete jumps so the visual change
-  is brief rather than sustained. Standard, and usually the first thing to add.
-- **Acceleration and vertical motion** are the worst offenders. Constant velocity is
-  tolerable; being pushed, dropped or lifted is not.
+- **Smooth locomotion** slides the world past a stationary body. That is *vection*. Many
+  people are fine, some are not, and you cannot tell from the outside.
+- **Snap turn** trades smoothness for comfort: rotate in steps, so the visual change is short
+  rather than continuous. It is standard, and usually the first thing to add.
+- **Acceleration and vertical motion** are the two most likely to cause trouble. Constant
+  velocity is tolerable; being pushed, thrown or lifted is not.
 
-Camera shake, head-bob and forced camera movement are normal in flat games and usually wrong
-in VR.
+Camera shake, head bob and forced camera turns are normal in flat games and usually wrong in
+VR.
 
 ## Two interaction metaphors
 
-- **Ray** — aim from the controller or the gaze at something far away. Good for menus,
-  selection, distance. Cheap to implement, easy to learn.
-- **Grab / direct** — reach out and take something near you. Good for manipulation, feels
-  physical, needs correct hand poses and colliders.
+- **Ray**: point from a controller or your gaze at something far away. Good for menus,
+  selection and distant actions. Cheap to implement, easy to learn.
+- **Grab / direct**: reach out and take something near you. Good for manipulating objects,
+  with a solid feel, but it needs correct hand poses and colliders.
 
-Almost every interaction in the labs is one of these two, plus feedback: a highlight, a
-haptic pulse, a sound. Feedback is what makes a grab feel like a grab.
+Most interaction is these two plus feedback: a highlight, one haptic pulse, a sound. The
+feedback is what makes a grab feel like a grab.
 
 ## Vocabulary
 
-XR is where English terminology hurts most, because many terms have no everyday Chinese
-equivalent and are learned as vocabulary: *presence*, *embodiment*, *vection*. The
-[glossary](../glossary/) has an XR section with one-line meanings — start there
-rather than with a paper.
+XR is where English terms bite hardest. Many have no everyday Chinese equivalent and have to
+be learned as vocabulary: *presence*, *embodiment*, *vection*. The [glossary](../glossary/)
+has an XR section with one-line definitions. Start there, not with a paper.
 
 ## Planned pages
 
 | Page | Status | Why it is here |
 | --- | --- | --- |
-| Scale and the grey-box room | planned | Why a room must be built at real size before anything else |
-| Quaternions without the maths degree | planned | Why rotations are not three angles, and what to do with them anyway |
-| Comfort patterns, compared | planned | Snap turn, teleport, vignette, and what each one trades away |
+| Scale and the greybox room | planned | Why everything starts at real-world size |
+| Quaternions without the maths degree | planned | Why rotation is not three angles, and how to use it anyway |
+| Comfort modes compared | planned | Snap turn, teleport, vignette: what each one trades away |
 | Spatial audio in a room | planned | Occlusion, distance, and why the audio lab is not decoration |
-| A frame budget for a Pico 4 | planned | What has to be cut first when the headset cannot keep up |
+| The Pico 4 frame budget | planned | What to cut first when the headset cannot keep up |

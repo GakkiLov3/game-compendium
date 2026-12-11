@@ -40,7 +40,7 @@ question is not "what is the object" but "what does chasing it make the player d
 - **No texture.** "An ancient relic" is the default, and players forget it by the next room.
   One concrete detail — it is warm, it hums, it is somebody's wedding ring — survives.
 
-## Using it honestly
+## A practical use
 
 If your story is about the journey, say so and make the McGuffin cheap. *Mario*'s princess is
 in another castle, and the game is in on the joke. If your story is about the object, then it

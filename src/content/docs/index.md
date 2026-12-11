@@ -5,9 +5,9 @@ sidebar:
   order: 1
 ---
 
-A bilingual reference for game design and game development. Broad before deep: a page
-tells you what a thing is, which directions it opens, and where to go next — then stops.
-Some pages let you drag the idea around instead of reading about it.
+A bilingual reference for game design, game development, and the parts between them. Broad
+first, then deep: a page says what a thing is, which directions it opens, and where to go
+next. Some pages let you drag the idea around instead of reading about it.
 
 :::note[Every page exists in English and Chinese]
 Use the language selector at the top of the page. The two versions say the same thing.
@@ -27,28 +27,27 @@ The Chinese one is written to be read, not translated word by word.
 
 ## Why this site exists
 
-A course has room for the technique, not for the explanation underneath it. You can be
-taught to build a dissolve effect in an afternoon and still not know why a normal map is
-blue. Those explanations are what let you change the effect when the requirement changes.
+A course can teach the technique; it has no room for the explanation underneath. An afternoon
+gets you a dissolve effect, but not why a normal map is blue. Without that explanation, the
+next change to the brief sends you back to copying.
 
-So the pages here take one question each and answer it properly. Broad first: what it is,
-which directions it opens, where to go next. Deep only where the depth earns its place.
+So one question per page, answered and done. Broad first: what it is, which directions it
+opens, where to go next. Deep only where the depth earns its place.
 
 ## How the site is organised
 
-Each section is a topic that stands on its own — maths, shaders, XR — not a week of a
-course and not a lecture. Nothing here is ordered by a timetable: a page is worth reading
-the moment the idea turns up in your own work.
+Each section is a topic that stands on its own, not a week of a course and not a lecture.
+Nothing here follows a timetable: a page is worth reading the moment the idea turns up in
+your own work.
 
-- **[Maths](maths/)** — vectors, matrices, spaces and interpolation: the maths that
-  shows up in a shader or a script. Start here if a formula looks like a wall.
-- **[Shaders](shaders/)** — what a shader actually computes, and why the effects
-  you build behave the way they do.
-- **[Design](design/)** — the loop, the verbs, the numbers, the feedback: what makes an
-  action interesting, and why the same build can feel dead.
-- **[Narrative](narrative/)** — the devices stories are built from: the thing
-  everyone chases, the shape of the journey, the rules of the world, the one sentence.
-- **[Production](production/)** — scope, planning, testing, shipping: the parts that decide
+- **[Maths](maths/)** — vectors, matrices, spaces and interpolation. Start here if a formula
+  looks like a wall.
+- **[Shaders](shaders/)** — what a shader actually computes, and why your effects behave the
+  way they do.
+- **[Design](design/)** — loops, verbs, numbers, feedback: what makes an action interesting,
+  and why the same build can feel dead.
+- **[Narrative](narrative/)** — the parts stories are built from, and when each one fails.
+- **[Production](production/)** — scope, planning, testing, shipping: the part that decides
   whether the project finishes.
 - **[XR](xr/)** — scale, comfort and the words VR uses.
 - **[Glossary](glossary/)** — English term, Chinese term, one line of meaning.

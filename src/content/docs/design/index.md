@@ -4,9 +4,9 @@ sidebar:
   label: "Overview"
 ---
 
-Game design is the set of decisions about what the player does, why it is interesting, and
-what the game says back. These entries cover the vocabulary and the knobs — a loop, a verb,
-a curve, a cue — broad first, depth only where it earns its place.
+Game design decides what the player does, why it is worth doing, and what the game says
+back. These entries cover the parts of that decision: loops, verbs, curves, feedback. The
+whole shape first; depth where it earns it.
 
 ## Pages
 

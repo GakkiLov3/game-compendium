@@ -7,8 +7,7 @@ sidebar:
 One English term, one Chinese term, one line of meaning. When a page and this table
 disagree, the page is wrong and the table should be fixed.
 
-The fourth column says where the term does work — that is usually the fastest way to see
-why a term matters.
+The fourth column shows where the term appears. To see why a term matters, start there.
 
 ## Maths and spaces
 

@@ -4,9 +4,8 @@ sidebar:
   label: "Overview"
 ---
 
-Production is how a game gets from an idea to something someone can download. These entries
-cover scope, planning, testing and shipping: the parts that decide whether the project
-finishes, not whether it is clever.
+Production is turning an idea into something someone can download. These entries cover
+scope, planning, testing and shipping: the part that decides whether the project finishes.
 
 ## Pages
 

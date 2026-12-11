@@ -4,18 +4,18 @@ sidebar:
   order: 17
 ---
 
-Lookup material: the things you would otherwise ask about in the middle of a lab, when
-nobody wants a five-minute explanation.
+Look-up material: the things you would otherwise ask in the middle of a lab, when nobody
+wants a five-minute explanation.
 
-Nothing here yet. Planned pages:
+Not written yet. Planned pages:
 
 | Page | Status | What it will hold |
 | --- | --- | --- |
-| C# cheat sheet | planned | Variables, methods, lists, `if`/`for`, one screen per topic |
-| Unity shortcuts and panels | planned | The ten shortcuts that save the most time in the labs |
-| Shader Graph node sheet | planned | The nodes used in the labs, with what each one does in one line |
-| Build and deploy to a Pico 4 | planned | The exact steps, including the settings that get forgotten |
-| Error messages → causes | planned | The Unity, C# and Shader Graph messages that mean something specific |
+| C# cheat sheet | planned | Variables, methods, List, `if`/`for`, one topic per screen |
+| Unity shortcuts and panels | planned | The ten shortcuts that save the most time in a lab |
+| Shader Graph node table | planned | The nodes used in the labs, one line each |
+| Building and deploying to a Pico 4 | planned | The full sequence, including the settings that always get forgotten |
+| Error message → cause | planned | Unity, C# and Shader Graph errors that mean something specific |
 
-The format rule for this section: a page is a table or a list, not an essay. If it needs
-prose, it belongs in Maths or Shaders instead.
+The format here: one page is one table or one list, not an essay. Long explanations belong in
+"Maths" or "Shaders".
