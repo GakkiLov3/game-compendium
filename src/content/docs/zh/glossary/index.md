@@ -33,7 +33,7 @@ sidebar:
 | 片元 | fragment | 像素候选；逐像素着色器按片元跑 | 每次估算效果成本 |
 | 光栅化 | rasterise | 把三角形变成像素候选 | 顶点阶段和片元阶段之间 |
 | 着色器 | shader | 计算表面或效果的那个程序 | 材质、效果、后处理 |
-| 着色器图 | Shader Graph | Unity 的视觉编辑器，把图编译成着色器 | CAT105TC 第 14–17 周；CAT204TC 实验 |
+| 着色器图 | Shader Graph | Unity 的视觉编辑器，把图编译成着色器 | Unity 的材质与效果 |
 | 高级着色语言 | HLSL | 写着色器用的文本语言 | `Show Generated Code` |
 | 主堆栈 | Master Stack | Shader Graph 的输出契约 | Base Color、Normal、Emission… |
 | 黑板 | Blackboard | Shader Graph 暴露出来的值列表 | 能被 C# 驱动的属性 |
@@ -50,8 +50,8 @@ sidebar:
 
 | 中文 | English | 含义 | 出现在 |
 | --- | --- | --- | --- |
-| 扩展现实 | XR | VR、AR、MR 的总称 | CAT207TC |
-| 虚拟现实 | VR | 全合成的视野；真实房间被替换掉 | CAT207TC 主体 |
+| 扩展现实 | XR | VR、AR、MR 的总称 | 头显、VR 与 AR |
+| 虚拟现实 | VR | 全合成的视野；真实房间被替换掉 | 头显、舒适度、交互 |
 | 头戴显示器 | HMD | 头显本身 | Pico 4 Ultra |
 | 六自由度 | 6DoF | 位置（3 个）+ 旋转（3 个）都被追踪 | 头、手柄 |
 | 三自由度 | 3DoF | 只有旋转；位置固定 | 便宜头显、部分视频播放器 |
@@ -68,7 +68,7 @@ sidebar:
 | 触觉反馈 | haptics | 手柄传来的震动反馈 | 抓取确认 |
 | 透视 | passthrough | 用摄像头把真实房间显示到头显里 | 混合现实功能 |
 | 安全区 | guardian / boundary | 系统画出来的游玩边界 | 房间设置 |
-| 空间音频 | spatial audio | 声音在 3D 里有位置，随头部朝向变化 | CAT207TC 第三次实验 |
+| 空间音频 | spatial audio | 声音在 3D 里有位置，随头部朝向变化 | 游戏与 VR 里的 3D 声音 |
 
 ## C# 与 Unity
 

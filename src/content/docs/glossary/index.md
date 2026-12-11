@@ -35,7 +35,7 @@ why a term matters.
 | fragment | 片元 | A pixel candidate; the per-pixel shader runs per fragment | Every effect cost estimate |
 | rasterise | 光栅化 | Turn triangles into pixel candidates | Between vertex and fragment stage |
 | shader | 着色器 | The program that computes a surface or an effect | Materials, effects, post-processing |
-| Shader Graph | 着色器图 | Unity's visual editor that compiles a graph into a shader | CAT105TC weeks 14–17; CAT204TC lab |
+| Shader Graph | 着色器图 | Unity's visual editor that compiles a graph into a shader | Unity materials and effects |
 | HLSL | 高级着色语言 | The text language shaders are written in | `Show Generated Code` |
 | Master Stack | 主堆栈 | The output contract of a Shader Graph | Base Color, Normal, Emission… |
 | Blackboard | 黑板 | The list of values a Shader Graph exposes | Properties you can drive from C# |
@@ -52,8 +52,8 @@ why a term matters.
 
 | English | 中文 | Meaning | Where it shows up |
 | --- | --- | --- | --- |
-| XR | 扩展现实 | The umbrella term for VR, AR and MR | CAT207TC |
-| VR | 虚拟现实 | Fully synthetic view; the real room is replaced | CAT207TC core |
+| XR | 扩展现实 | The umbrella term for VR, AR and MR | Headsets, VR and AR |
+| VR | 虚拟现实 | Fully synthetic view; the real room is replaced | Headsets, comfort, interaction |
 | HMD | 头戴显示器 | The headset itself | Pico 4 Ultra |
 | 6DoF | 六自由度 | Position (3) plus rotation (3) tracked | Head, controllers |
 | 3DoF | 三自由度 | Rotation only; position is fixed | Cheap headsets, some video players |
@@ -70,7 +70,7 @@ why a term matters.
 | haptics | 触觉反馈 | Vibration feedback through the controllers | Grab confirmation |
 | passthrough | 透视 | Cameras show the real room through the headset | Mixed-reality features |
 | guardian / boundary | 安全区 | The play-space border the system draws | Room setup |
-| spatial audio | 空间音频 | Sound positioned in 3D, changing with head direction | CAT207TC lab 3 |
+| spatial audio | 空间音频 | Sound positioned in 3D, changing with head direction | 3D sound in games and VR |
 
 ## C# and Unity
 
