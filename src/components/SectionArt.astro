@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  name: 'home' | 'maths' | 'shaders' | 'design' | 'narrative' | 'production' | 'xr';
+  lang: 'en' | 'zh';
+  wide?: boolean;
+}
+
+const { name, lang, wide = false } = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/art/*.webp', {
+  eager: true,
+  import: 'default',
+});
+const image = Object.entries(images).find(([path]) => path.endsWith(`${name}.webp`))?.[1];
+if (!image) {
+  throw new Error(`No section art for "${name}". Found: ${Object.keys(images).join(', ')}`);
+}
+
+const alt = {
+  home: {
+    en: 'A flat-lay of game-making objects on a warm white desk: a leather notebook, a game controller, a wooden die, a pencil, a stack of index cards and a VR headset.',
+    zh: '暖白色桌面上摊着游戏制作物件：皮面笔记本、手柄、木骰子、铅笔、一叠卡片和一台 VR 头显。',
+  },
+  maths: {
+    en: 'A wooden sphere, a blue cube and a metal cone joined by brass rods on a board engraved with a grid.',
+    zh: '刻着网格的板上，木球、蓝色方块和金属圆锥由黄铜杆连接。',
+  },
+  shaders: {
+    en: 'A polished glass sphere and a rough clay sphere side by side; a warm beam passes through the glass and lights the clay.',
+    zh: '抛光的玻璃球与粗糙的陶土球并排，一束暖光穿过玻璃，照亮陶土。',
+  },
+  design: {
+    en: 'Wooden game pieces on a circular track cut into a pale board, with one coral-red meeple caught mid-step.',
+    zh: '浅色木板上刻着环形轨道，木制棋子散落其上，一枚珊瑚红棋子正迈出一步。',
+  },
+  narrative: {
+    en: 'An open book with blank pages; a dark red string leaves the spine and branches to a key, a green mask and a candle.',
+    zh: '一本摊开的空白书，暗红细绳从书脊伸出，分成三路，通向钥匙、绿色面具和蜡烛。',
+  },
+  production: {
+    en: 'A wooden hourglass with teal sand, a stack of blank cards, a steel ruler and a folded teal paper box.',
+    zh: '装着青绿色沙子的木框沙漏、一叠空白卡片、一把钢尺和一个折好的青灰色纸盒。',
+  },
+  xr: {
+    en: 'A generic VR headset on a stand with a controller, surrounded by a violet wireframe outline of a room.',
+    zh: '展台上的通用 VR 头显与手柄，外面罩着一间紫色线框房间。',
+  },
+} as const;
+
+const text = alt[name][lang];
+---
+
+<figure class:list={['art', { 'art-wide': wide }]}>
+  <Image
+    src={image}
+    alt={text}
+    widths={wide ? [800, 1200, 2000] : [480, 800, 1400]}
+    sizes={wide ? '(min-width: 900px) 900px, 100vw' : '(min-width: 800px) 720px, 100vw'}
+    loading={wide ? 'eager' : 'lazy'}
+    class="art-img"
+  />
+</figure>
+
+<style>
+  .art {
+    margin: 1.25rem 0 2rem;
+  }
+
+  .art .art-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 14px;
+    background: #f2efe8;
+  }
+
+  @media (min-width: 800px) {
+    .art:not(.art-wide) {
+      max-width: 720px;
+    }
+  }
+
+  :global([data-theme='dark']) .art .art-img {
+    border-color: var(--sl-color-gray-5);
+  }
+</style>

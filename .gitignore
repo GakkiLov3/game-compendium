@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 .venv/
+
+# AI-generated source art; the site uses the optimized WebP in src/assets/art
+generated-images/

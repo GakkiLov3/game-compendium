@@ -19,6 +19,11 @@ export default defineConfig({
       title: '游戏百科',
       description:
         'A bilingual, broad-first reference for game design and game development: what a thing is, which directions it opens, and where to go next.',
+      logo: {
+        light: './src/assets/logo-light.svg',
+        dark: './src/assets/logo-dark.svg',
+        alt: '游戏百科',
+      },
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
@@ -45,6 +50,23 @@ export default defineConfig({
           attrs: {
             rel: 'license',
             href: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'icon',
+            type: 'image/png',
+            sizes: '32x32',
+            href: `${base}/favicon-32.png`,
+          },
+        },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'apple-touch-icon',
+            sizes: '180x180',
+            href: `${base}/apple-touch-icon.png`,
           },
         },
       ],
