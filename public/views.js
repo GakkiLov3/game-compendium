@@ -10,9 +10,7 @@
 
   // Count by content path, not by repository name: /game-compendium/maths/x/ and
   // /game-compendium/zh/maths/x/ both become /maths/x/. Renaming the repo or
-  // changing the domain then never breaks the counter keys. The counts from the
-  // old /cat-companion/ prefix stay in the dashboard as history; they were only
-  // a couple of views, so the new scheme starts clean.
+  // changing the domain then never breaks the counter keys.
   function norm(path) {
     var p = path.replace(new RegExp("^" + BASE + "(?=/|$)"), "");
     p = p.replace(/^\/zh(?=\/|$)/, "");
