@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const base = '/cat-companion';
 
 export default defineConfig({
-  site: 'https://sonettogu14.github.io',
+  site: 'https://gakkilov3.github.io',
   base,
   trailingSlash: 'always',
   integrations: [
