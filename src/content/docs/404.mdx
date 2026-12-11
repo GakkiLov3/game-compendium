@@ -1,0 +1,19 @@
+---
+title: "找不到这一页 / Page not found"
+template: splash
+---
+
+import SectionArt from '@/components/SectionArt.astro';
+
+<SectionArt name="404" lang="zh" />
+
+这一页不存在，或者还没有写。也许它还在某个板块的「计划中」表里。
+
+**English:** This page does not exist, or has not been written yet. It may still be on a
+section's planned list.
+
+<p>
+  <a href={`${import.meta.env.BASE_URL}zh/`}>回到首页</a>
+  ·
+  <a href={import.meta.env.BASE_URL}>English home</a>
+</p>

@@ -46,7 +46,7 @@ async function resolve(pathname, base) {
   if (!clean) return true; // same-page anchor
   const candidates = [];
   if (clean.endsWith('/')) {
-    candidates.push(clean + 'index.html');
+    candidates.push(clean + 'index.html', clean.slice(0, -1) + '.html');
   } else if (/\.[a-z0-9]+$/i.test(clean)) {
     candidates.push(clean);
   } else {

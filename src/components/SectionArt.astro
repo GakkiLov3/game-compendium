@@ -17,7 +17,8 @@ interface Props {
     | 'lovecraftian'
     | 'core-loop'
     | 'scope'
-    | 'vertical-slice';
+    | 'vertical-slice'
+    | '404';
   lang: 'en' | 'zh';
   wide?: boolean;
 }
@@ -89,6 +90,10 @@ const alt = {
   'vertical-slice': {
     en: 'A single clean slice of layer cake on a plate, every layer visible, the rest of the cake absent.',
     zh: '盘子里只有一块切得整齐的千层蛋糕，每一层都看得见，其余蛋糕不在场。',
+  },
+  '404': {
+    en: 'An empty wooden shelf with a faint dust outline and a single small feather.',
+    zh: '一块空木板，上面留着一圈淡淡的灰尘印，旁边落着一根小羽毛。',
   },
 } as const;
 
