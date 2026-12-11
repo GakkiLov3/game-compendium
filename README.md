@@ -14,9 +14,10 @@ Every page exists in English and Chinese. Use the language selector at the top o
 
 ### What this is
 
-A page here takes one question and answers it properly, in about ten minutes. Most end with
-a *check yourself* section holding questions with collapsed answers, so you can find out
-whether the idea actually landed.
+A page here takes one question and answers it properly. **Entries** are one screen and end
+with a *see also*; **guides** take about ten minutes and end with a *check yourself* section
+holding questions with collapsed answers, so you can find out whether the idea actually
+landed.
 
 The pages are **not** ordered by a timetable. A page is worth reading the moment the idea
 turns up in your own work.
@@ -61,8 +62,8 @@ about you is collected beyond an anonymous page-view count.
 一个双语的游戏设计与游戏开发参考站。先求广，再求深：一页说清一个东西是什么、能往哪些
 方向走、下一步去哪；有些页面带一个能拖的交互组件。
 
-每一页只回答一个问题，十分钟读完。多数页面末尾有「自检」，问题和答案折叠在一起——先自己
-答，再展开对，能立刻知道自己有没有真的看懂。
+每一页只回答一个问题。**条目**是一屏，用「另见」收尾；**指南**约十分钟，末尾有「自检」，
+问题和答案折叠在一起——先自己答，再展开对，能立刻知道自己有没有真的看懂。
 
 页面**不按课表排**。一个概念在你的工作里第一次卡住你的时候，那一页就值得读。
 

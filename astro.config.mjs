@@ -64,7 +64,7 @@ export default defineConfig({
         {
           label: 'Design',
           translations: { 'zh-CN': '设计' },
-          items: [{ slug: 'design' }],
+          items: [{ slug: 'design' }, { slug: 'design/core-loop' }],
         },
         {
           label: 'Narrative',
@@ -95,7 +95,11 @@ export default defineConfig({
         {
           label: 'Production',
           translations: { 'zh-CN': '制作' },
-          items: [{ slug: 'production' }],
+          items: [
+            { slug: 'production' },
+            { slug: 'production/scope' },
+            { slug: 'production/vertical-slice' },
+          ],
         },
         {
           label: 'XR',

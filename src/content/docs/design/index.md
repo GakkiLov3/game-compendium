@@ -13,7 +13,7 @@ a curve, a cue — broad first, depth only where it earns its place.
 | Page | Status | Why it is here |
 | --- | --- | --- |
 | What game design is | planned | The decisions a designer owns, and the ones that belong to code, art or production |
-| The core loop | planned | The action a player repeats, and why a game feels aimless without one |
+| [The core loop](core-loop/) | written | The action a player repeats, and why a game feels aimless without one |
 | Mechanics, systems and dynamics | planned | Three words used interchangeably; what each one actually means |
 | Verbs and affordances | planned | What the player can do, and how the game shows it is possible |
 | Challenge and skill | planned | Why the same task is fun at one skill level and dull at another |

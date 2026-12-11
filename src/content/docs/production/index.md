@@ -13,10 +13,10 @@ finishes, not whether it is clever.
 | Page | Status | Why it is here |
 | --- | --- | --- |
 | The shape of a game project | planned | Concept, prototype, vertical slice, production, release: what each stage is for |
-| Scope | planned | Why student projects die, and the one rule that keeps them alive |
+| [Scope](scope/) | written | Why student projects die, and the one rule that keeps them alive |
 | The design document | planned | What a design document is for, what belongs in it, and what does not |
 | Prototyping | planned | Paper, greybox, code: the cheapest way to test an idea |
-| The vertical slice | planned | One small piece at final quality, and why it beats a big piece at draft quality |
+| [The vertical slice](vertical-slice/) | written | One small piece at final quality, and why it beats a big piece at draft quality |
 | Milestones and versions | planned | Planning backwards from a date you cannot move |
 | Breaking work down | planned | Turning "make the combat" into tasks that fit in a day |
 | Version control | planned | Git for a game project: what to commit, what to ignore, what breaks |
