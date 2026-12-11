@@ -3,7 +3,21 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
-  name: 'home' | 'maths' | 'shaders' | 'design' | 'narrative' | 'production' | 'xr';
+  name:
+    | 'home'
+    | 'maths'
+    | 'shaders'
+    | 'design'
+    | 'narrative'
+    | 'production'
+    | 'xr'
+    | 'worldbuilding'
+    | 'high-fantasy'
+    | 'cyberpunk'
+    | 'lovecraftian'
+    | 'core-loop'
+    | 'scope'
+    | 'vertical-slice';
   lang: 'en' | 'zh';
   wide?: boolean;
 }
@@ -47,6 +61,34 @@ const alt = {
   xr: {
     en: 'A generic VR headset on a stand with a controller, surrounded by a violet wireframe outline of a room.',
     zh: '展台上的通用 VR 头显与手柄，外面罩着一间紫色线框房间。',
+  },
+  worldbuilding: {
+    en: 'A small wooden cabinet with four compartments holding miniature worlds: a castle, a neon city, an organic monolith and an empty pedestal.',
+    zh: '一个小木柜分成四格，分别放着微型世界：城堡、霓虹城市、有机巨石和一座空基座。',
+  },
+  'high-fantasy': {
+    en: 'A miniature stone fortress on a mossy rock, a glowing green rune stone and a raven feather.',
+    zh: '苔藓覆盖的岩石上有一座微型石堡，旁边是发绿光的符文石和一根乌鸦羽毛。',
+  },
+  cyberpunk: {
+    en: 'A miniature city block lit by magenta and cyan neon, with a chrome prosthetic hand and a small security camera.',
+    zh: '洋红与青色霓虹照亮的微型街区，旁边是一只镀铬义肢和一台小监控摄像头。',
+  },
+  lovecraftian: {
+    en: 'A barnacled stone monolith, a brass lantern and a reel-to-reel tape recorder in faint mist.',
+    zh: '长满藤壶的石质巨碑、黄铜提灯和一台开盘录音机，地面浮着薄雾。',
+  },
+  'core-loop': {
+    en: 'Three wooden blocks joined by a circular brass arrow on a pale surface, forming a closed loop.',
+    zh: '浅色表面上三个木块被一条环形黄铜箭头连成一个闭环。',
+  },
+  scope: {
+    en: 'A small open crate holding three objects, beside a much larger pile of discarded objects half covered by a cloth.',
+    zh: '一只打开的小木箱里放着三样东西，旁边是一大堆被布半盖住的舍弃物。',
+  },
+  'vertical-slice': {
+    en: 'A single clean slice of layer cake on a plate, every layer visible, the rest of the cake absent.',
+    zh: '盘子里只有一块切得整齐的千层蛋糕，每一层都看得见，其余蛋糕不在场。',
   },
 } as const;
 
