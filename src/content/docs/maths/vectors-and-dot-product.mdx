@@ -5,6 +5,7 @@ sidebar:
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
+import DotProductDemo from '@/components/widgets/DotProductDemo.astro';
 
 :::note[What this page answers]
 Why lighting is written `dot(N, L)`, what that number actually means, and the four
@@ -82,6 +83,11 @@ disappear and the dot product **is** the cosine of the angle:
 So the dot product is a **similarity score** between two directions, clamped by
 construction to the range −1 to 1. That is all it is. The reason it is everywhere is that
 "how much does direction A agree with direction B" is a question games ask constantly.
+
+Drag the blue arrow. The dot product falls to zero when the two arrows are at right
+angles, and turns negative behind that.
+
+<DotProductDemo lang="en" />
 
 ## What the sign tells you
 

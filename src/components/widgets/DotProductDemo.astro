@@ -1,0 +1,627 @@
+---
+/**
+ * Dot product, draggable.
+ *
+ * A is the forward direction (amber), B is the target direction (blue).
+ * Dragging B changes the angle; the length slider changes |A| so the page's
+ * "forgot to normalise" trap can be reproduced instead of described.
+ *
+ * Pure SVG + a plain <script>: no framework, no client-side hydration cost.
+ * The initial 45° frame is rendered on the server, so the widget is still
+ * readable with JavaScript disabled.
+ */
+interface Props {
+  lang?: 'en' | 'zh';
+}
+
+const lang = Astro.props.lang ?? 'en';
+const uid = `dp-${lang}`;
+
+const copy =
+  lang === 'zh'
+    ? {
+        aria: '点乘演示：拖动蓝色箭头改变两个方向的夹角',
+        drag: '拖动或用方向键调整目标方向',
+        a: '前向 A',
+        b: '目标 B',
+        angle: '夹角',
+        cos: 'cos θ',
+        dot: '点乘',
+        front: '前方（dot > 0）',
+        side: '侧面（dot ≈ 0）',
+        back: '后方（dot < 0）',
+        len: 'A 的长度',
+        proj: 'cos θ',
+        projScaled: '|A| cos θ',
+        unit: '两个都是单位向量：点乘就是 cos θ。',
+        scaled: 'A 不是单位向量：点乘 = |A| × cos θ，范围不再是 −1 到 1。',
+        hint: '拖动蓝色箭头，或聚焦它后按方向键。',
+      }
+    : {
+        aria: 'Dot product demo: drag the blue arrow to change the angle between two directions',
+        drag: 'Drag, or use the arrow keys, to change the target direction',
+        a: 'forward A',
+        b: 'target B',
+        angle: 'angle',
+        cos: 'cos θ',
+        dot: 'dot',
+        front: 'in front (dot > 0)',
+        side: 'to the side (dot ≈ 0)',
+        back: 'behind (dot < 0)',
+        len: 'length of A',
+        proj: 'cos θ',
+        projScaled: '|A| cos θ',
+        unit: 'Both are unit vectors: the dot product is cos θ.',
+        scaled: 'A is not a unit vector: dot = |A| × cos θ, and the range is no longer −1 to 1.',
+        hint: 'Drag the blue arrow, or focus it and press the arrow keys.',
+      };
+
+/* Geometry. R is the unit length on screen; the viewBox is 320×320. */
+const CX = 160;
+const CY = 160;
+const R = 110;
+const AR = 48;
+const DEG0 = 45;
+
+const rad0 = (DEG0 * Math.PI) / 180;
+const cos0 = Math.cos(rad0);
+const sin0 = Math.sin(rad0);
+const bx0 = CX + R * cos0;
+const by0 = CY - R * sin0;
+const ex0 = CX + AR * cos0;
+const ey0 = CY - AR * sin0;
+const ax0 = CX + R;
+---
+
+<figure
+  id={`dot-product-demo-${lang}`}
+  class="dp"
+  data-dp
+  data-msg-front={copy.front}
+  data-msg-side={copy.side}
+  data-msg-back={copy.back}
+  data-msg-unit={copy.unit}
+  data-msg-scaled={copy.scaled}
+  data-msg-proj={copy.proj}
+  data-msg-proj-scaled={copy.projScaled}
+>
+  <div class="dp-stage">
+    <div class="dp-legend">
+      <span class="dp-key dp-key-a">{copy.a}</span>
+      <span class="dp-key dp-key-b">{copy.b}</span>
+    </div>
+    <svg viewBox="0 0 320 320" role="group" aria-labelledby={`${uid}-title`}>
+      <title id={`${uid}-title`}>{copy.aria}</title>
+      <defs>
+        <marker
+          id={`${uid}-arrow-a`}
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--dp-a)"></path>
+        </marker>
+        <marker
+          id={`${uid}-arrow-b`}
+          viewBox="0 0 10 10"
+          refX="8"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--dp-b)"></path>
+        </marker>
+      </defs>
+
+      <circle class="dp-ring" cx={CX} cy={CY} r={R}></circle>
+      <line class="dp-axis" x1={CX - R - 14} y1={CY} x2={CX + R + 14} y2={CY}></line>
+      <line class="dp-axis" x1={CX} y1={CY - R - 14} x2={CX} y2={CY + R + 14}></line>
+
+      <!-- angle between the two directions -->
+      <path class="dp-arc" data-dp-arc d={`M ${CX + AR} ${CY} A ${AR} ${AR} 0 0 0 ${ex0} ${ey0}`}></path>
+
+      <!-- B projected onto the forward axis -->
+      <line class="dp-drop" data-dp-drop x1={bx0} y1={CY + 12} x2={bx0} y2={by0}></line>
+      <line class="dp-proj" data-dp-proj x1={CX} y1={CY + 12} x2={bx0} y2={CY + 12}></line>
+      <line class="dp-tick" data-dp-tick x1={bx0} y1={CY + 6} x2={bx0} y2={CY + 18}></line>
+
+      <line
+        class="dp-vec dp-vec-a"
+        data-dp-a
+        x1={CX}
+        y1={CY}
+        x2={ax0}
+        y2={CY}
+        marker-end={`url(#${uid}-arrow-a)`}></line>
+      <line
+        class="dp-vec dp-vec-b"
+        data-dp-b
+        x1={CX}
+        y1={CY}
+        x2={bx0}
+        y2={by0}
+        marker-end={`url(#${uid}-arrow-b)`}></line>
+
+      <text
+        class="dp-label dp-label-a"
+        data-dp-pl
+        x={Math.min(bx0 + 6, CX + R - 2)}
+        y={CY + 30}
+        text-anchor="start">{copy.proj}</text>
+
+      <circle class="dp-origin" cx={CX} cy={CY} r="3.5"></circle>
+      <circle
+        class="dp-handle"
+        data-dp-handle
+        cx={bx0}
+        cy={by0}
+        r="9"
+        tabindex="0"
+        role="slider"
+        aria-label={copy.drag}
+        aria-valuemin="0"
+        aria-valuemax="359"
+        aria-valuenow={DEG0}
+        aria-valuetext={`${DEG0}°`}></circle>
+    </svg>
+  </div>
+
+  <div class="dp-panel">
+    <dl class="dp-stats">
+      <div>
+        <dt>{copy.angle}</dt>
+        <dd data-dp-angle>{DEG0}°</dd>
+      </div>
+      <div>
+        <dt>{copy.cos}</dt>
+        <dd data-dp-cos>{cos0.toFixed(3)}</dd>
+      </div>
+      <div>
+        <dt>{copy.dot}</dt>
+        <dd data-dp-dot>{cos0.toFixed(3)}</dd>
+      </div>
+    </dl>
+
+    <p class="dp-verdict" data-dp-verdict data-state="front">{copy.front}</p>
+
+    <label class="dp-len">
+      <span>{copy.len}</span>
+      <input type="range" data-dp-len min="0.5" max="1.3" step="0.1" value="1" />
+      <output data-dp-lenout>1.0</output>
+    </label>
+
+    <p class="dp-formula" data-dp-formula>{copy.unit}</p>
+    <p class="dp-hint">{copy.hint}</p>
+  </div>
+</figure>
+
+<script>
+  const CX = 160;
+  const CY = 160;
+  const R = 110;
+  const AR = 48;
+
+  function round(n) {
+    return Math.abs(n) < 0.0005 ? 0 : n;
+  }
+
+  function setup(root) {
+    const svg = root.querySelector('svg');
+    const arc = root.querySelector('[data-dp-arc]');
+    const proj = root.querySelector('[data-dp-proj]');
+    const drop = root.querySelector('[data-dp-drop]');
+    const tick = root.querySelector('[data-dp-tick]');
+    const aLine = root.querySelector('[data-dp-a]');
+    const bLine = root.querySelector('[data-dp-b]');
+    const pLabel = root.querySelector('[data-dp-pl]');
+    const handle = root.querySelector('[data-dp-handle]');
+    const angleOut = root.querySelector('[data-dp-angle]');
+    const cosOut = root.querySelector('[data-dp-cos]');
+    const dotOut = root.querySelector('[data-dp-dot]');
+    const verdict = root.querySelector('[data-dp-verdict]');
+    const formula = root.querySelector('[data-dp-formula]');
+    const len = root.querySelector('[data-dp-len]');
+    const lenOut = root.querySelector('[data-dp-lenout]');
+
+    if (!svg || !handle) return;
+
+    const msg = {
+      front: root.dataset.msgFront,
+      side: root.dataset.msgSide,
+      back: root.dataset.msgBack,
+      unit: root.dataset.msgUnit,
+      scaled: root.dataset.msgScaled,
+      proj: root.dataset.msgProj,
+      projScaled: root.dataset.msgProjScaled,
+    };
+
+    const state = { deg: 45, aLen: 1, dragging: false };
+
+    function render() {
+      const rad = (state.deg * Math.PI) / 180;
+      const c = Math.cos(rad);
+      const s = Math.sin(rad);
+      const bx = CX + R * c;
+      const by = CY - R * s;
+      const ax = CX + R * state.aLen;
+
+      /* The angle between two directions is 0–180; draw the short arc. */
+      const short = state.deg > 180 ? state.deg - 360 : state.deg;
+      const radS = (short * Math.PI) / 180;
+      const ex = CX + AR * Math.cos(radS);
+      const ey = CY - AR * Math.sin(radS);
+      const sweep = short < 0 ? 1 : 0;
+      const shown = Math.abs(short);
+
+      aLine.setAttribute('x2', ax.toFixed(2));
+      bLine.setAttribute('x2', bx.toFixed(2));
+      bLine.setAttribute('y2', by.toFixed(2));
+      handle.setAttribute('cx', bx.toFixed(2));
+      handle.setAttribute('cy', by.toFixed(2));
+
+      proj.setAttribute('x2', bx.toFixed(2));
+      drop.setAttribute('x1', bx.toFixed(2));
+      drop.setAttribute('x2', bx.toFixed(2));
+      drop.setAttribute('y2', by.toFixed(2));
+      tick.setAttribute('x1', bx.toFixed(2));
+      tick.setAttribute('x2', bx.toFixed(2));
+
+      arc.setAttribute(
+        'd',
+        `M ${CX + AR} ${CY} A ${AR} ${AR} 0 0 ${sweep} ${ex.toFixed(2)} ${ey.toFixed(2)}`,
+      );
+
+      const dot = state.aLen * c;
+      angleOut.textContent = `${Math.round(shown)}°`;
+      cosOut.textContent = round(c).toFixed(3);
+      dotOut.textContent = round(dot).toFixed(3);
+
+      let verdictText;
+      if (Math.abs(c) < 0.07) {
+        verdictText = msg.side;
+        verdict.dataset.state = 'side';
+      } else if (c > 0) {
+        verdictText = msg.front;
+        verdict.dataset.state = 'front';
+      } else {
+        verdictText = msg.back;
+        verdict.dataset.state = 'back';
+      }
+      verdict.textContent = verdictText;
+
+      const unit = Math.abs(state.aLen - 1) < 0.001;
+      if (unit) delete root.dataset.nonunit;
+      else root.dataset.nonunit = '';
+      formula.textContent = unit ? msg.unit : msg.scaled;
+      pLabel.textContent = unit ? msg.proj : msg.projScaled;
+      const right = c >= 0;
+      pLabel.setAttribute('x', (right ? Math.min(bx + 6, CX + R - 2) : Math.max(bx - 6, CX - R + 2)).toFixed(1));
+      pLabel.setAttribute('text-anchor', right ? 'start' : 'end');
+
+      handle.setAttribute('aria-valuenow', String(Math.round(state.deg)));
+      handle.setAttribute(
+        'aria-valuetext',
+        `${Math.round(shown)}°, ${round(dot).toFixed(2)}, ${verdictText}`,
+      );
+    }
+
+    function setFromPointer(event) {
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const x = ((event.clientX - rect.left) / rect.width) * 320 - CX;
+      const y = ((event.clientY - rect.top) / rect.height) * 320 - CY;
+      let deg = (Math.atan2(-y, x) * 180) / Math.PI;
+      deg = ((deg % 360) + 360) % 360;
+      state.deg = deg;
+      render();
+    }
+
+    svg.addEventListener('pointerdown', (event) => {
+      state.dragging = true;
+      svg.setPointerCapture(event.pointerId);
+      setFromPointer(event);
+      event.preventDefault();
+    });
+
+    svg.addEventListener('pointermove', (event) => {
+      if (state.dragging) setFromPointer(event);
+    });
+
+    const stop = () => {
+      state.dragging = false;
+    };
+    svg.addEventListener('pointerup', stop);
+    svg.addEventListener('pointercancel', stop);
+
+    handle.addEventListener('keydown', (event) => {
+      const step = event.shiftKey ? 1 : 5;
+      let handled = true;
+      switch (event.key) {
+        case 'ArrowLeft':
+        case 'ArrowDown':
+          state.deg = (state.deg - step + 360) % 360;
+          break;
+        case 'ArrowRight':
+        case 'ArrowUp':
+          state.deg = (state.deg + step) % 360;
+          break;
+        case 'Home':
+          state.deg = 0;
+          break;
+        case 'End':
+          state.deg = 180;
+          break;
+        default:
+          handled = false;
+      }
+      if (handled) {
+        event.preventDefault();
+        render();
+      }
+    });
+
+    len.addEventListener('input', () => {
+      state.aLen = Number.parseFloat(len.value);
+      lenOut.textContent = state.aLen.toFixed(1);
+      render();
+    });
+
+    render();
+  }
+
+  document.querySelectorAll('[data-dp]').forEach(setup);
+</script>
+
+<style>
+  .dp {
+    --dp-a: #b45309;
+    --dp-b: #1d4ed8;
+    --dp-grid: rgba(15, 23, 42, 0.16);
+    --dp-pos: #15803d;
+    --dp-neg: #b91c1c;
+    --dp-zero: #a16207;
+    margin: 1.75rem 0;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, currentColor 4%, transparent);
+    overflow: hidden;
+  }
+
+  :global([data-theme='dark']) .dp {
+    --dp-a: #fbbf24;
+    --dp-b: #60a5fa;
+    --dp-grid: rgba(255, 255, 255, 0.18);
+    --dp-pos: #4ade80;
+    --dp-neg: #f87171;
+    --dp-zero: #facc15;
+  }
+
+  .dp-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.5rem 0.5rem;
+  }
+
+  .dp-legend {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.75rem;
+  }
+
+  .dp-key::before {
+    content: '';
+    display: inline-block;
+    width: 18px;
+    height: 3px;
+    margin-right: 0.4rem;
+    border-radius: 2px;
+    vertical-align: middle;
+  }
+
+  .dp-key-a::before {
+    background: var(--dp-a);
+  }
+
+  .dp-key-b::before {
+    background: var(--dp-b);
+  }
+
+  .dp svg {
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .dp-ring {
+    fill: none;
+    stroke: var(--dp-grid);
+    stroke-dasharray: 3 6;
+  }
+
+  .dp-axis {
+    stroke: var(--dp-grid);
+    stroke-width: 1;
+  }
+
+  .dp-arc {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    opacity: 0.45;
+  }
+
+  .dp-proj {
+    stroke: var(--dp-a);
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0.4;
+  }
+
+  .dp-tick {
+    stroke: var(--dp-a);
+    stroke-width: 1.5;
+  }
+
+  .dp-drop {
+    stroke: var(--dp-b);
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    opacity: 0.7;
+  }
+
+  .dp-vec {
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .dp-vec-a {
+    stroke: var(--dp-a);
+  }
+
+  .dp-vec-b {
+    stroke: var(--dp-b);
+  }
+
+  .dp-origin {
+    fill: currentColor;
+  }
+
+  .dp-handle {
+    fill: var(--dp-b);
+    stroke: var(--sl-color-bg);
+    stroke-width: 2;
+    cursor: grab;
+  }
+
+  .dp-handle:active {
+    cursor: grabbing;
+  }
+
+  .dp-handle:focus-visible {
+    outline: 2px solid var(--sl-color-text-accent);
+    outline-offset: 2px;
+  }
+
+  .dp-label {
+    fill: currentColor;
+    font-size: 11px;
+    opacity: 0.8;
+  }
+
+  .dp-label-a {
+    fill: var(--dp-a);
+    opacity: 1;
+  }
+
+  .dp-panel {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0 1rem 1rem;
+  }
+
+  @media (min-width: 680px) {
+    .dp {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .dp-panel {
+      padding: 1rem 1.25rem 1rem 0;
+    }
+  }
+
+  .dp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 0 1.25rem;
+    margin: 0;
+  }
+
+  .dp-stats > div {
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: start;
+    margin: 0;
+  }
+
+  .dp-stats dt {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    opacity: 0.7;
+  }
+
+  .dp-stats dd {
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dp-verdict {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .dp-verdict[data-state='front'] {
+    color: var(--dp-pos);
+  }
+
+  .dp-verdict[data-state='back'] {
+    color: var(--dp-neg);
+  }
+
+  .dp-verdict[data-state='side'] {
+    color: var(--dp-zero);
+  }
+
+  .dp[data-nonunit] [data-dp-dot] {
+    color: var(--dp-neg);
+  }
+
+  .dp-len {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .dp-len input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  :global([data-theme='dark']) .dp-len input {
+    color-scheme: dark;
+  }
+
+  .dp-len output {
+    min-width: 2.2em;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  .dp-formula,
+  .dp-hint {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+
+  .dp-hint {
+    opacity: 0.55;
+  }
+</style>

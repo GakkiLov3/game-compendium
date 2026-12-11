@@ -5,6 +5,7 @@ sidebar:
 ---
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
+import DotProductDemo from '@/components/widgets/DotProductDemo.astro';
 
 :::note[这一页回答什么]
 为什么光照写成 `dot(N, L)`、这个数到底是什么意思，以及游戏里点乘真正在干活的四个地方。
@@ -73,6 +74,10 @@ a · b = |a| * |b| * cos(theta)
 
 所以点乘是两个方向之间的**相似度分数**，取值范围天然被限制在 −1 到 1。就这么简单。它到处都是，
 是因为「A 方向和 B 方向有多一致」是游戏里不停在问的问题。
+
+拖动蓝色箭头。两个箭头成直角时，点乘降到零；再往后就变成负数。
+
+<DotProductDemo lang="zh" />
 
 ## 符号告诉你的事
 
