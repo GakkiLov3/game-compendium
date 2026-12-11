@@ -2,8 +2,13 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 
 const base = '/game-compendium';
+const langRedirect = readFileSync(
+  new URL('./src/scripts/lang-redirect.js', import.meta.url),
+  'utf8',
+);
 
 export default defineConfig({
   site: 'https://gakkilov3.github.io',
@@ -32,7 +37,10 @@ export default defineConfig({
       lastUpdated: true,
       plugins: [starlightLinksValidator({ errorOnRelativeLinks: false })],
       customCss: ['./src/styles/custom.css'],
-      head: [{ tag: 'script', attrs: { src: `${base}/views.js`, defer: true } }],
+      head: [
+        { tag: 'script', attrs: { src: `${base}/views.js`, defer: true } },
+        { tag: 'script', content: langRedirect },
+      ],
       sidebar: [
         { slug: 'index' },
         { slug: 'start/scope' },

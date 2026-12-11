@@ -126,9 +126,10 @@ CI 跑的是 `npm run build` + `npm run check:links`。
 - 仓库：`GakkiLov3/game-compendium`
 - 站点：`https://gakkilov3.github.io/game-compendium/`
 - 仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**
-- **改仓库名或换 GitHub 用户名，要同步改三处**：`astro.config.mjs` 的 `site` 和 `base`
-  （`base` 是仓库名，自定义域名时改成 `/`），以及 `public/views.js` 里的站点前缀。
-  旧 URL 不会保留，`scripts/check-links.mjs` 从 sitemap 读 origin/base，不用改。
+- **改仓库名或换 GitHub 用户名，要同步改四处**：`astro.config.mjs` 的 `site` 和 `base`
+  （`base` 是仓库名，自定义域名时改成 `/`）、`public/views.js` 里的站点前缀，以及
+  `src/scripts/lang-redirect.js` 里的 `BASE`。旧 URL 不会保留，
+  `scripts/check-links.mjs` 从 sitemap 读 origin/base，不用改。
 
 ## 8. 技术约束（踩过的坑，别再试）
 
@@ -144,6 +145,9 @@ CI 跑的是 `npm run build` + `npm run check:links`。
 - 不用 mermaid，理由同上。要图就用表格、ASCII 或 `src/components/widgets/` 里的组件。
 - 访问计数是 GoatCounter（`public/views.js`）。本地预览不统计；计数用的 path 已经**去掉仓库前缀**，
   只按内容路径计，所以改仓库名 / 换域名都不会再断档。换 GoatCounter 账号时改 `GC_HOST` 一处。
+- 语言重定向：`src/scripts/lang-redirect.js` 在构建时内联进 `<head>`（见 `astro.config.mjs`）。
+  中文浏览器第一次访问英文页会自动去 `/zh/`；在语言选择器里选过一次就写进 `localStorage`
+  的 `gc-lang`，之后不再自动跳。文件里的 `BASE` 要和 `astro.config.mjs` 的 `base` 同步改。
 - Material for MkDocs 已于本次迁移废弃，2027-05-05 EOL 与我们无关了。
 
 ## 9. 内容增长：先 A 后 B
