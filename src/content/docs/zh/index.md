@@ -55,3 +55,5 @@ sidebar:
 不在这里。
 
 :::
+
+正文采用 [CC BY-NC-SA 4.0](license/)，代码采用 [MIT](license/)。

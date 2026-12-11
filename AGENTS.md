@@ -40,6 +40,16 @@
     - 例子不假设某一个具体的 brief 或主题（例如不默认 CAT207TC 是博物馆 / 展厅）。
 - 图必须自己画或自己截图：不搬 DK 或其他书、网站的图（版权）。
 - 本站公开，**学生数据永不入库**。
+- 许可（硬规则）：正文与图 = **CC BY-NC-SA 4.0**；代码（组件、脚本、代码示例）= **MIT**。
+  根目录的 `LICENSE` / `LICENSE-CODE` 与 `/license` 页是唯一出处；改许可要一起改这三处。
+- 引用外部材料：默认**只链接，不复制**。短引用可以，但要署名。
+    - ARR 或许可不明的（Game Programming Patterns、The Book of Shaders）：只链接。
+    - CC BY（如 awesome-game-design）：可改编，署名。
+    - CC BY-SA（Wikibooks、维基百科）：与本站的 NC-SA 不兼容，只链接。
+    - CC BY-NC-SA（如 The Level Design Book）：可为本站改编（署名、保持 NC-SA），但**不得进书**。
+- 出书时正文必须原创：外部 NC / SA / ARR 材料只能引用，不能改写后收入。作者自己的正文可以
+  进商业版本（CC 是非独占的），但读者仍然可以非商业转发——所以书应当是扩写版，而不是站点的
+  打印版。
 
 ## 3. 双语规则
 
@@ -125,6 +135,7 @@ CI 跑的是 `npm run build` + `npm run check:links`。
 
 - 仓库：`GakkiLov3/game-compendium`
 - 站点：`https://gakkilov3.github.io/game-compendium/`
+- 许可：根目录 `LICENSE`（正文，CC BY-NC-SA 4.0）与 `LICENSE-CODE`（代码，MIT）；页面见 `/license`。
 - 仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**
 - **改仓库名或换 GitHub 用户名，要同步改四处**：`astro.config.mjs` 的 `site` 和 `base`
   （`base` 是仓库名，自定义域名时改成 `/`）、`public/views.js` 里的站点前缀，以及

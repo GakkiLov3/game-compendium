@@ -61,3 +61,5 @@ This site is not assessed, carries no marks and does not replace a lecture or a 
 Coursework requirements live in your own course's assessment brief — not here.
 
 :::
+
+Text is licensed [CC BY-NC-SA 4.0](license/); code is [MIT](license/).

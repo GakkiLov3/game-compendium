@@ -40,6 +40,13 @@ export default defineConfig({
       head: [
         { tag: 'script', attrs: { src: `${base}/views.js`, defer: true } },
         { tag: 'script', content: langRedirect },
+        {
+          tag: 'link',
+          attrs: {
+            rel: 'license',
+            href: 'https://creativecommons.org/licenses/by-nc-sa/4.0/',
+          },
+        },
       ],
       sidebar: [
         { slug: 'index' },
@@ -97,6 +104,7 @@ export default defineConfig({
         },
         { slug: 'glossary' },
         { slug: 'reference' },
+        { slug: 'license' },
       ],
     }),
   ],
