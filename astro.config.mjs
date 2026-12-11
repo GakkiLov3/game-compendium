@@ -47,6 +47,11 @@ export default defineConfig({
           items: [{ slug: 'shaders' }, { slug: 'shaders/what-happens-in-a-shader' }],
         },
         {
+          label: 'Design',
+          translations: { 'zh-CN': '设计' },
+          items: [{ slug: 'design' }],
+        },
+        {
           label: 'Narrative',
           translations: { 'zh-CN': '叙事手法' },
           items: [
@@ -71,6 +76,11 @@ export default defineConfig({
               ],
             },
           ],
+        },
+        {
+          label: 'Production',
+          translations: { 'zh-CN': '制作' },
+          items: [{ slug: 'production' }],
         },
         {
           label: 'XR',

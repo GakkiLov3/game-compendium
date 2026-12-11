@@ -44,8 +44,12 @@ the moment the idea turns up in your own work.
   shows up in a shader or a script. Start here if a formula looks like a wall.
 - **[Shaders](shaders/)** — what a shader actually computes, and why the effects
   you build behave the way they do.
+- **[Design](design/)** — the loop, the verbs, the numbers, the feedback: what makes an
+  action interesting, and why the same build can feel dead.
 - **[Narrative](narrative/)** — the devices stories are built from: the thing
   everyone chases, the shape of the journey, the rules of the world, the one sentence.
+- **[Production](production/)** — scope, planning, testing, shipping: the parts that decide
+  whether the project finishes.
 - **[XR](xr/)** — scale, comfort and the words VR uses.
 - **[Glossary](glossary/)** — English term, Chinese term, one line of meaning.
 - **[Reference](reference/)** — cheat sheets and setup notes, as they are written.
