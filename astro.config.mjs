@@ -3,7 +3,7 @@ import starlight from '@astrojs/starlight';
 import starlightLinksValidator from 'starlight-links-validator';
 import { fileURLToPath } from 'node:url';
 
-const base = '/cat-companion';
+const base = '/game-compendium';
 
 export default defineConfig({
   site: 'https://gakkilov3.github.io',
@@ -11,9 +11,9 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     starlight({
-      title: 'CAT Companion',
+      title: '游戏百科',
       description:
-        'Extra, bilingual material for the game development and XR modules at XJTLU (CAT105TC / CAT204TC / CAT207TC).',
+        'A bilingual, broad-first reference for game design and game development: what a thing is, which directions it opens, and where to go next.',
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
@@ -23,11 +23,11 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/SonettoGu14/cat-companion',
+          href: 'https://github.com/GakkiLov3/game-compendium',
         },
       ],
       editLink: {
-        baseUrl: 'https://github.com/SonettoGu14/cat-companion/edit/main/',
+        baseUrl: 'https://github.com/GakkiLov3/game-compendium/edit/main/',
       },
       lastUpdated: true,
       plugins: [starlightLinksValidator({ errorOnRelativeLinks: false })],

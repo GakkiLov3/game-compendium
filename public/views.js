@@ -6,12 +6,17 @@
 
 (function () {
   var GC_HOST = "gakkilov3.goatcounter.com";
+  var BASE = "/game-compendium";
 
-  // The site is bilingual and the Chinese build lives under /zh/, so strip that
-  // prefix to count both languages as one page. The /cat-companion/ part is
-  // kept: GoatCounter stores the whole pathname.
+  // Count by content path, not by repository name: /game-compendium/maths/x/ and
+  // /game-compendium/zh/maths/x/ both become /maths/x/. Renaming the repo or
+  // changing the domain then never breaks the counter keys. The counts from the
+  // old /cat-companion/ prefix stay in the dashboard as history; they were only
+  // a couple of views, so the new scheme starts clean.
   function norm(path) {
-    return path.replace(/^\/cat-companion\/zh(?=\/|$)/, "/cat-companion");
+    var p = path.replace(new RegExp("^" + BASE + "(?=/|$)"), "");
+    p = p.replace(/^\/zh(?=\/|$)/, "");
+    return p || "/";
   }
 
   // 1. Report the pageview. The path override has to be in place before
@@ -40,7 +45,7 @@
     if (!content || document.querySelector(".cat-views")) return;
 
     var path = norm(location.pathname);
-    var isZh = /^\/cat-companion\/zh(?=\/|$)/.test(location.pathname);
+    var isZh = new RegExp("^" + BASE + "/zh(?=/|$)").test(location.pathname);
 
     var box = document.createElement("p");
     box.className = "cat-views";

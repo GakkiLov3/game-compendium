@@ -2,15 +2,18 @@
 
 ## 0. 这个项目是什么
 
-CAT105TC / CAT204TC / CAT207TC 三门课的**「不用开口的助教」**：学生卡住时能自己翻到答案的
-补充材料站。以 **AY26-27** 为参照学年。
+**游戏百科（Game Compendium）**：一个双语、广而浅的游戏设计与游戏开发参考站。服务对象是
+现在和将来在本专业学习游戏的学生，不绑定任何课程编号。
+
+形态接近 DK 百科：准确、具体、一句话一个事实；先给现象再给解释；用分解和可交互的组件代替
+类比。以网页为第一形态；将来内容足够时整理成书是副产品，不是设计约束。
 
 它不是课程材料的副本，也不是课程的第二份讲义。课程本体的规则在
 `~/Documents/Work/AY26-27/AGENTS.md`，本文件只写本站自己的规矩。
 
 ## 1. 与课程本体的关系：索引，不复制
 
-课程本体在 `~/Documents/Work/AY26-27`（git repo `SonettoGu14/AY26-27`，private）。
+课程本体在 `~/Documents/Work/AY26-27`（git repo `GakkiLov3/AY26-27`，private）。
 
 | 需要判断的事 | 去课程本体读 |
 | --- | --- |
@@ -22,16 +25,20 @@ CAT105TC / CAT204TC / CAT207TC 三门课的**「不用开口的助教」**：学
 方向是**单向**的：本站需要判断「这个点课上讲没讲过」时去读课程本体；课程本体不引用本站，
 本站也绝不复制课程正文。两边只共享**术语**（glossary），不共享内容。
 
+本站可以写课程之外的内容。判断「课上讲没讲过」时以课程本体为准；判断「这个站该不该有」
+时以第 9 节的 A/B 为准。
+
 ## 2. 边界（硬规则）
 
-- 只写课上没有、或课上放不下的东西：前置数学、渲染与 XR 原理、术语、速查、配置排错。
+- 只写前置知识、原理、术语、速查和配置排错这类「课上放不下」的东西。
 - 不复制 lecture 的措辞、例子和时序。课件里的例子不搬过来。
 - 不写任何 assessment 相关的内容：rubric、brief、canary、分数、提交时间，一律不出现。
 - 本站不计分、不替代课堂；`start/scope` 那一页负责把这句话说清楚。
 - 学生面向页面的措辞禁忌（与课程本体一致）：
     - 不出现 `TA` / 助教 / teaching assistant（本课程不配助教）。
     - 不出现 submit / submission / upload / deadline / 迟交。
-    - CAT207TC 相关例子不假设博物馆 / 展厅主题。
+    - 例子不假设某一个具体的 brief 或主题（例如不默认 CAT207TC 是博物馆 / 展厅）。
+- 图必须自己画或自己截图：不搬 DK 或其他书、网站的图（版权）。
 - 本站公开，**学生数据永不入库**。
 
 ## 3. 双语规则
@@ -48,8 +55,9 @@ CAT105TC / CAT204TC / CAT207TC 三门课的**「不用开口的助教」**：学
 ```
 astro.config.mjs            site/base、locales、sidebar、editLink、head（访问计数脚本）
 src/content.config.ts       内容集合定义（Starlight docsLoader）
+src/components/widgets/     交互组件，一个概念一个 .astro（约定见第 12 节）
 src/content/docs/           英文（root locale，直接挂在 / 下）
-  index.md                  首页：定位 + 「先看哪一页」表
+  index.md                  首页：定位 + 「从这里开始」表
   start/scope.md            使用说明与边界
   maths/                    游戏里真正用到的数学（向量与点乘已写）
   shaders/                  着色器原理与效果分解
@@ -66,9 +74,8 @@ scripts/check-links.mjs     构建后检查所有站内链接
 
 **板块是主题，不是课程。** 每个 section 是一个独立主题 —— `maths/`（数学）、`shaders/`
 （着色器）、`narrative/`（叙事手法）、`xr/`。新增板块按主题命名，不要按课程或周次命名。正文也
-不依赖课程进度：一页只在「这个概念第一次出现在学生手上」时有用，跟它是第几周讲的无关。
-`src/content/docs/index.md` 的「先看哪一页」表是**唯一**允许把主题映射到课程情境的地方 —— 它是
-索引，不是结构。
+不依赖课程进度：一页只在「这个概念第一次出现在读者手上」时有用，跟它是第几周讲的无关。
+首页的「从这里开始」表按**任务**组织，不写课程编号和周次。
 
 **叙事板块分两层组织。** `astro.config.mjs` 的 `sidebar` 里 `Narrative`（
 `translations: { 'zh-CN': '叙事手法' }`）下挂 Overview、子组 `Narrative structure`（`叙事结构`）
@@ -89,14 +96,16 @@ frontmatter `title` 是该板块的页标题（`Narrative` / `叙事手法`）�
 4. 相关页面双向加内链；内链写**相对路径**到源文件（`../glossary/index.md`），构建时会改写成 URL。
    不要写 `.en.md` / `.zh.md`，两个语言共用同一份链接
 5. 需要折叠问答块用 `<details>`（空行分隔 Markdown 正文），需要分栏对比用
-   `<Tabs>` / `<TabItem>`（文件后缀改成 `.mdx` 并 import）
-6. `npm run build && npm run check:links`
+   `<Tabs>` / `<TabItem>`
+6. 需要交互组件：文件后缀改成 `.mdx`，`import X from '@/components/widgets/X.astro'`，
+   在正文里写 `<X lang="en" />` 或 `<X lang="zh" />`（约定见第 12 节）
+7. `npm run build && npm run check:links`
 
 ## 6. 命令
 
 ```bash
 npm install
-npm run dev          # http://localhost:4321/cat-companion/
+npm run dev          # http://localhost:4321/game-compendium/
 npm run build        # 产物在 dist/
 npm run check:links  # 构建后校验所有站内链接
 ```
@@ -105,11 +114,12 @@ CI 跑的是 `npm run build` + `npm run check:links`。
 
 ## 7. 部署与仓库
 
-- 仓库：`SonettoGu14/cat-companion`
-- 站点：`https://sonettogu14.github.io/cat-companion/`
+- 仓库：`GakkiLov3/game-compendium`
+- 站点：`https://gakkilov3.github.io/game-compendium/`
 - 仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**
-- **改名或换 GitHub 用户名要同步改两处**：`astro.config.mjs` 的 `site` 和 `base`
-  （`base` 是仓库名，自定义域名时改成 `/`）。
+- **改仓库名或换 GitHub 用户名，要同步改三处**：`astro.config.mjs` 的 `site` 和 `base`
+  （`base` 是仓库名，自定义域名时改成 `/`），以及 `public/views.js` 里的站点前缀。
+  旧 URL 不会保留，`scripts/check-links.mjs` 从 sitemap 读 origin/base，不用改。
 
 ## 8. 技术约束（踩过的坑，别再试）
 
@@ -122,18 +132,18 @@ CI 跑的是 `npm run build` + `npm run check:links`。
 - `theme.font: false` 的年代已经过去，但**仍然不要引入 Google Fonts**：大陆不通。默认字体就是
   系统字体。
 - 不用 LaTeX / MathJax：那是 CDN 依赖（jsdelivr / unpkg 在大陆不稳）。数学写成代码块或纯文本。
-- 不用 mermaid，理由同上。要图就用表格或 ASCII。
-- 访问计数是 GoatCounter（`public/views.js`）。本地预览不统计；`location.pathname` 带
-  `/cat-companion/` 前缀，**换自定义域名会让历史计数断档**。
+- 不用 mermaid，理由同上。要图就用表格、ASCII 或 `src/components/widgets/` 里的组件。
+- 访问计数是 GoatCounter（`public/views.js`）。本地预览不统计；计数用的 path 已经**去掉仓库前缀**，
+  只按内容路径计，所以改仓库名 / 换域名都不会再断档。换 GoatCounter 账号时改 `GC_HOST` 一处。
 - Material for MkDocs 已于本次迁移废弃，2027-05-05 EOL 与我们无关了。
 
-## 9. 学年推进（AY26-27 → AY27-28）
+## 9. 内容增长：先 A 后 B
 
-正文与课程解耦，多数页面跨年复用。换学年只需要：
-
-1. 更新 `src/content/docs/index.md` 与 `zh/index.md` 的「先看哪一页」表里的课程编号和周次
-2. 按新出现的缺口加页（对应 section 表格里 planned → 已写）
-3. `maths/` `shaders/` `glossary/` 的正文不需要动
+- **A（先写）**：本专业学生反复卡住的那类问题。一页解决一个，写完就能用。
+- **B（再扩）**：更宽的游戏设计与开发话题，仍然「广而浅」：说清它是什么、有哪些方向、去哪继续。
+- 不按课程进度排。新页只在缺口重复出现到值得写时出现，不承诺日期。
+- 每个板块的 index 维护「已写 / 计划中」两张表：它是写作 backlog，也是将来书的目录雏形。
+- 首页只放少量入口，不做成完整目录；完整索引（知识地图）单独一页，确定后再加。
 
 ## 10. 写作口径
 
@@ -141,6 +151,8 @@ CI 跑的是 `npm run build` + `npm run check:links`。
 - 结尾必有「自检」（`<details>` 折叠答案），让人能自己确认有没有落地。
 - 直接、给结论、不铺垫；示例用最小可运行的片段。
 - 学生页面不写只有教师看得懂的话（不引用 `bulletpoints`、不引用内部文件路径）。
+- 风格参照 DK 百科：准确、具体、一句话一个事实；用具体名词和数字，不用形容词堆叠；
+  先给例子再解释；用分解和对照讲机制，少用比喻；中性语气，无第一人称、无玩笑、无营销词。
 
 ## 11. 分工与迭代流程
 
@@ -169,3 +181,35 @@ AI 在这一轮**不插手中文**：不改用户改过的措辞、不「顺带�
 - 不要在两版不一致时「以英文为准」把用户的中文改回去（第 3 节的老规则已经被这一条取代）。
 - 不要交付「中文是英文的逐句翻译」的页面，也不要交付两版说法不一致的页面。
 - 用户没要求时，不要自行重写已定稿页面的中文。
+
+## 12. 交互组件（widgets）
+
+组件放在 `src/components/widgets/`，一个概念一个文件，命名 `<Concept>Demo.astro`。页面用
+`import X from '@/components/widgets/X.astro'` 引入（`@` → `src`，见 `astro.config.mjs` 的
+`vite.resolve.alias`）。
+
+**硬性约定**
+
+1. **服务端渲染首帧。** 组件默认输出完整的静态 SVG/HTML 和数字；`<script>` 只做增强。
+   JS 没加载、加载失败、打印时，读者仍能看懂它。
+2. **不引入客户端框架。** 用 Astro 组件自带的 `<script>` + 原生 DOM/SVG。只有真正需要三维时
+   才在该组件里动态 `import('three')`；能用一个滑块说清的，不要上 Three.js。
+3. **文案进组件，正文留页面。** UI 标签（图例、读数、提示）放在组件内的 copy 字典里，按
+   `lang` 取；页面正文、例子、结论留在 `.mdx`。props 至少接收 `lang: 'en' | 'zh'`。
+4. **数字必须和正文对得上。** 读数、阈值、公式要和同一页的文字一致；改了一边就改另一边。
+5. **无障碍。** 可交互元素要有 `role` / `tabindex` / 键盘事件；能用原生
+   `<input type="range">` 就不要自己实现拖拽。焦点必须可见。
+6. **深浅色都测。** 颜色用 CSS 变量，在 `:global([data-theme='dark'])` 里覆盖；不要写死只适合
+   浅色的颜色。
+7. **不横向溢出。** 390px 视口下 `document.documentElement.scrollWidth` 必须等于视口宽度。
+8. **多实例安全。** 根元素带 `data-<name>`，脚本用 `querySelectorAll` 初始化，不要依赖页面级 id。
+
+**布局**
+
+卡片：边框 + 图例 + 图 + 读数。窄屏单列，宽屏两列（断点 680px）。图用 `viewBox` 自适应，
+不写固定像素宽。
+
+**放置**
+
+放在它解释的那段文字之后、结论之前：先给现象，再给能动手的东西，再给结论。组件不能是唯一的
+解释——把组件删掉，这一页仍然要读得通。
